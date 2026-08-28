@@ -3,6 +3,35 @@
 App Android nativo (Kotlin) para venda de produtos com foto em bar/lanchonete,
 tipo comanda/tique. 100% local — sem servidor, sem internet.
 
+## Gerar o APK automaticamente (GitHub Actions)
+
+O projeto já vem com `.github/workflows/main.yml`. Basta subir pra um
+repositório no GitHub:
+
+```bash
+cd tikebar
+git init
+git add .
+git commit -m "Tike Bar"
+git branch -M main
+git remote add origin https://github.com/SEU_USUARIO/tikebar.git
+git push -u origin main
+```
+
+Depois disso:
+
+1. No GitHub, vá na aba **Actions** do repositório.
+2. O workflow **"Gerar APK"** roda sozinho a cada push (ou clique em
+   **Run workflow** pra rodar na hora).
+3. Quando terminar (uns 3-5 minutos), abra a execução e baixe o artefato
+   **tikebar-debug-apk** — é o `.apk` pra instalar no celular.
+
+Esse APK é de **debug** (não assinado para loja, mas instala e funciona
+normalmente em qualquer aparelho, inclusive com PIX e impressão). Pra gerar
+um APK de **release** assinado (pra distribuir de verdade), me avisa que eu
+adiciono um segundo job no workflow usando um keystore guardado como GitHub
+Secret.
+
 ## Como abrir
 
 1. Abra o **Android Studio** (versão recente, com suporte a Kotlin 1.9 / AGP 8.5).
